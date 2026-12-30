@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory">
+  <meta name="keywords" content="Driving world model, video generation, autoregressive, camera control">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./static/js/index.js"></script>
+</head>
+<body>
+
+<!-- ===================== Header ===================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://goldoak.github.io/">Jiaxin Wei</a><sup>1</sup>,</span>
+            <span class="author-block">Jiancheng Wang<sup>2</sup>,</span>
+            <span class="author-block">Xiong Wei<sup>3</sup>,</span>
+            <span class="author-block"><a href="https://boni-hu.github.io/">Boni Hu</a><sup>3</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=NUaxRNcAAAAJ&hl=en">Haoming Huang</a><sup>3</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=UOwKHNwAAAAJ&hl=en">Dongzhuo Wang</a><sup>4</sup>,</span>
+            <span class="author-block">Wei Bi<sup>3</sup>,</span>
+            <span class="author-block"><a href="https://wang-kx.github.io/en/">Kaixuan Wang</a><sup>3</sup>,</span>
+            <span class="author-block"><a href="https://scholar.google.com/citations?user=GArEeWQAAAAJ&hl=en">Xiaozhi Chen</a><sup>3</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Technical University of Munich</span>
+            <span class="author-block"><sup>2</sup>Jilin University</span>
+            <span class="author-block"><sup>3</sup>ZYT AI Team</span>
+            <span class="author-block"><sup>4</sup>Hunan University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-youtube"></i></span>
+                  <span>Video</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Teaser carousel ===================== -->
+<section class="hero teaser">
+  <div class="container is-max-widescreen">
+    <div class="hero-body">
+      <div class="carousel-wrapper" id="teaser-carousel">
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <div class="video-row cols-3">
+              <div class="video-cell"><video muted playsinline preload="metadata"><source src="./static/videos/modified_trajectory/5b5d_lane_change_left_overlay.mp4" type="video/mp4"></video></div>
+              <div class="video-cell"><video muted playsinline preload="metadata"><source src="./static/videos/modified_trajectory/5b5d_overlay.mp4" type="video/mp4"></video></div>
+              <div class="video-cell"><video muted playsinline preload="metadata"><source src="./static/videos/modified_trajectory/5b5d_lane_change_right_overlay.mp4" type="video/mp4"></video></div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="video-row cols-3">
+              <div class="video-cell"><video muted playsinline preload="auto"><source src="./static/videos/modified_trajectory/007a_turn_left_overlay.mp4" type="video/mp4"></video></div>
+              <div class="video-cell"><video muted playsinline preload="auto"><source src="./static/videos/modified_trajectory/007a_overlay.mp4" type="video/mp4"></video></div>
+              <div class="video-cell"><video muted playsinline preload="auto"><source src="./static/videos/modified_trajectory/007a_turn_right_overlay.mp4" type="video/mp4"></video></div>
+            </div>
+          </div>
+          <div class="carousel-slide">
+            <div class="video-row cols-3">
+              <div class="video-cell"><video muted playsinline preload="metadata"><source src="./static/videos/modified_trajectory/9f0a_lane_change_left_overlay.mp4" type="video/mp4"></video></div>
+              <div class="video-cell"><video muted playsinline preload="metadata"><source src="./static/videos/modified_trajectory/9f0a_overlay.mp4" type="video/mp4"></video></div>
+              <div class="video-cell"><video muted playsinline preload="metadata"><source src="./static/videos/modified_trajectory/9f0a_lane_change_right_overlay.mp4" type="video/mp4"></video></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrows -->
+        <div class="carousel-arrow left" role="button" aria-label="Previous">&#10094;</div>
+        <div class="carousel-arrow right" role="button" aria-label="Next">&#10095;</div>
+
+        <!-- Dots -->
+        <div class="carousel-dots"></div>
+      </div>
+
+      <h2 class="subtitle has-text-centered tldr">
+        <b>TL;DR:</b> DriveROM treats a recorded driving log as read-only memory and autoregressively generates the same scene along a new trajectory in only 4 steps, turning a single log into a closed-loop field test.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Diverse Driving Scene Simulation ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Diverse Driving Scene Simulation</h2>
+        <p class="section-note">
+          All videos in this section are generated by our distilled <b>4-step autoregressive model</b> conditioned on a real driving log.
+          Hover over a video to play it, and click <i>Show Log</i> to inspect the recorded driving log that the generation is grounded in.
+        </p>
+        <div id="scene-sim"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Abstract ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Closed-loop simulation requires timely visual feedback for planned maneuvers, whereas a recorded driving log can only provide a specific viewpoint. Therefore, we study log-conditioned driving video generation as a rendering component. Given an initial frame, a posed log video, and a query trajectory, a model should be able to autoregressively generate the recorded place from the requested viewpoints. Most existing video generators either imagine a plausible scene, or re-render a source video from explicitly reconstructed geometry. In this work, we present <b>DriveROM</b>, which treats the recording as fixed, read-only memory. Camera pose signals enter the generator at two scales, with absolute extrinsics and relative ego-motion increments canonicalized to a shared coordinate frame. Asymmetric attention preserves one-way information flow from the log to the target frames, and the same asymmetry carries over to a key-value cache for a 4-step frame-wise autoregressive rollout. Extensive experiments on real driving videos demonstrate that DriveROM achieves the best PSNR and trajectory accuracy among the evaluated methods while remaining competitive in perceptual quality. Our quantitative protocol measures the same-scene trajectory continuation, complemented by qualitative trajectory queries that diverge from the recorded path.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Method Overview ===================== -->
+<section class="section pt-0">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Method Overview</h2>
+        <figure class="image overview-figure">
+          <img src="./static/images/overview.png" alt="System overview of DriveROM"/>
+        </figure>
+        <p class="section-note has-text-justified">
+          Given an initial image, a posed log video, and a sequence of query poses, DriveROM autoregressively generates frames along the query trajectory with a generator trained in three stages.
+          <b>Stage 1</b> trains a bidirectional DiT with <i>dual-scale camera conditioning</i> (absolute pose plus relative ego-motion in a shared coordinate frame); the <i>read-only log memory</i> keeps the context tokens clean while the noisy target tokens retrieve from them.
+          <b>Stage 2</b> turns it into a causal DiT by teacher forcing over clean target tokens, and an error buffer stores the model's own latent and noise residuals to inject them back during training, narrowing the train&ndash;inference gap.
+          <b>Stage 3</b> distills the causal DiT into a few-step sampler via distribution matching under a self-forcing rollout, where a frozen bidirectional DiT provides the real score and a trainable one the fake score, and every committed frame enters the KV cache.
+          At inference the log is prefilled once, and each frame is denoised in 4 steps against the cached log and the committed history.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Video-to-Video Comparisons ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Video-to-Video Comparisons</h2>
+        <p class="section-note">
+          Videos in this section are produced by <b>video-to-video (V2V)</b> generation: each method observes the first frame, a posed log video, and the target camera trajectory.
+          We compare our bidirectional V2V model with Gen3C (V2V), ReCamMaster<sup>*</sup>, and HyDRA<sup>*</sup>, where <sup>*</sup> denotes our reproduction trained with the same backbone and paired driving data as DriveROM.
+        </p>
+        <div id="v2v-comparison" class="comparison"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Image-to-Video Comparisons ===================== -->
+<section class="section pt-0">
+  <div class="container is-max-widescreen">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Image-to-Video Comparisons</h2>
+        <p class="section-note">
+          Videos in this section are produced by <b>image-to-video (I2V)</b> generation from the first frame and the target camera trajectory only.
+          Our bidirectional I2V model is the no-log mode of DriveROM, compared against Vista, Gen3C (I2V), and LingBot-World.
+        </p>
+        <div id="i2v-comparison" class="comparison"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Citation ===================== -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-widescreen content">
+    <h2 class="title is-3 has-text-centered">Citation</h2>
+    <pre><code>@article{DriveROM2026,
+  title   = {DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory},
+  author  = {Author One and Author Two and Author Three and Author Four},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-widescreen content">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template and is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
